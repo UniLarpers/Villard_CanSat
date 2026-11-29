@@ -62,36 +62,36 @@ void setup() {
 }
 
 int packetNr = 1; // Start counting packets
+float hmax = 0;
 void loop() {
-  if (bmeConnected) {
-    // Use the bme's built-in functions to get temperature, pressure, humidity and altitude
-    float temperature = bme.readTemperature();
-    float pressure = bme.readPressure() / 100.0F;
-    float humidity = bme.readHumidity();
-    float seaAltitude = bme.readAltitude(SEA_LEVEL_PRESSURE);
-    float groundAltitude = seaAltitude - takeOffAltitude; // Calculate altitude relative to ground
+  if (!bmeConnected || !loraConnected)
+    return;
 
-    // Print all the values
-    Serial.print("Temperature: "); Serial.print(temperature); Serial.println(" C");
-    Serial.print("Pressure: "); Serial.print(pressure); Serial.println(" hPa");
-    Serial.print("Humidity: "); Serial.print(humidity); Serial.println(" %");
-    Serial.print("Altitude (sea): "); Serial.print(seaAltitude); Serial.println(" m");
-    Serial.print("Altitude (relative to ground): "); Serial.print(groundAltitude); Serial.println(" m");
+  // Use the bme's built-in functions to get temperature, pressure, humidity and altitude
+  float temperature = bme.readTemperature();
+  float pressure = bme.readPressure() / 100.0F;
+  float humidity = bme.readHumidity();
+  float seaAltitude = bme.readAltitude(SEA_LEVEL_PRESSURE);
+  float groundAltitude = seaAltitude - takeOffAltitude; // Calculate altitude relative to ground
 
-    if (loraConnected) {
-      LoRa.beginPacket(); // Start a packet
-        // Have the LoRa send the information
-        LoRa.print(temperature); LoRa.print(" "); 
-        LoRa.print(pressure); LoRa.print(" "); 
-        LoRa.print(humidity); LoRa.print(" "); 
-        LoRa.print(seaAltitude); LoRa.print(" "); 
-        LoRa.println(groundAltitude);
-      LoRa.endPacket(); // End the packet
+  // Print all the values
+  Serial.print("Temperature: "); Serial.print(temperature); Serial.println(" C");
+  Serial.print("Pressure: "); Serial.print(pressure); Serial.println(" hPa");
+  Serial.print("Humidity: "); Serial.print(humidity); Serial.println(" %");
+  Serial.print("Altitude (sea): "); Serial.print(seaAltitude); Serial.println(" m");
+  Serial.print("Altitude (relative to ground): "); Serial.print(groundAltitude); Serial.println(" m");
 
-      Serial.print("Packet nr."); Serial.print(packetNr); Serial.println(" sent"); Serial.print("\n"); // Print the packet number
-      packetNr++; // Increment the packet number
-    }
-  }
+  LoRa.beginPacket(); // Start a packet
+    // Have the LoRa send the information
+    LoRa.print(temperature); LoRa.print(" "); 
+    LoRa.print(pressure); LoRa.print(" "); 
+    LoRa.print(humidity); LoRa.print(" "); 
+    LoRa.print(seaAltitude); LoRa.print(" "); 
+    LoRa.println(groundAltitude);
+  LoRa.endPacket(); // End the packet
+
+  Serial.print("Packet nr."); Serial.print(packetNr); Serial.println(" sent"); Serial.print("\n"); // Print the packet number
+  packetNr++; // Increment the packet number
 
   delay(500); // Add a 500ms delay, since we want to send stuff every half a second
 }
