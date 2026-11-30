@@ -28,7 +28,7 @@ Repo for our CanSat team. Here you can find all files related to the Villard tea
 # Meet our team
 * Cristian Zamăneagră (blmnkrf): Programmer, Engineer, Website Builder, Social Media Editor, PCB Designer, Documenter
 * Maxim Ursu (Maxksr): Programmer, Engineer, PCB Designer
-* Daniel Mînzu (PublicStaticIntMain): Engineer, PCB Designer, Documenter
+* Daniel Mînzu (PublicStaticIntMain): Programmer, Engineer, PCB Designer, Documenter, Researcher
 * Sebastian Iavorschi (QW3RD1): 3D Modeller, Engineer, Documenter
 * Patricia Donciu: Social Media Manager
 * David Roșca: Documenter
