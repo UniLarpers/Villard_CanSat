@@ -9,7 +9,7 @@
 
 Adafruit_BME280 bme; // The BME280 object
 
-// I'm using constexpr instead of #define since it is actually compile time and saves RAM
+// I'm using constexpr instead of #define since it is actually compile time and saves RAM. #define can be finicky and doesn't always work as a copy-and-paste. constexpr is simply more reliable
 
 // The ESP pins needed for the BME280
 constexpr int I2C_SDA = 3;

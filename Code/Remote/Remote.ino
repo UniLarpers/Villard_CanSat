@@ -48,55 +48,56 @@ void setup() {
 
 int packetNr = 1; // Start counting packets
 void loop() {
-  if (loraConnected) {
-    int packetSize = LoRa.parsePacket(); // Parse the packet and get its size
+  if (!loraConnected)
+    return;
 
-    if (packetSize) { // If the packet size is greater than 0 (aka if we received a packet)
-      Serial.print("Received packet "); Serial.println(packetNr); // Print the packet number
-      packetNr++; // Increment the packet number
+  int packetSize = LoRa.parsePacket(); // Parse the packet and get its size
+  if (!packetSize) // If the packet size is greater than 0 (aka if we received a packet)
+    return;
 
-      while (LoRa.available()) { // Print all the data in the packet
-        String receivedData = LoRa.readString();
-        Serial.print(receivedData);
-      }
-
-      float signalStrength = LoRa.packetRssi(); // Get the RSSI (signal strength) (might need to use RSSM_dBm = Rssi - 157 for dBm conversion)
-      float distance = pow(10, ((ONE_METER_RSSI - (signalStrength)) / (10 * ENVIRONMENTAL_CONSTANT))); // Logarithmic distance calculation using signal strength
-      
-      if (distance > 1000) { // If you're too far away, turn off the buzzer
-        digitalWrite(BUZZER_PIN, LOW);
-      }
-      else {
-        digitalWrite(BUZZER_PIN, HIGH);
-        
-        buzzerDelay = distance * 50; // The closer you are, the faster it beeps
-        delay(buzzerDelay);
-        digitalWrite(BUZZER_PIN, LOW);
-        delay(buzzerDelay);
-      }
-      // Signal strength classification:
-      // -30 - -60 -> excelent
-      // -70 - -90 -> good
-      // -100 - -115 -> weak
-      // -120 or worse -> abysmal
-
-      Serial.print("Signal strength: "); Serial.println(signalStrength); // Print the signal strength
-      Serial.print("Distance: "); Serial.println(distance); // Print the distance
-      
-      // Evaluate how good the signal strength is and print it
-      if (signalStrength >= -60) {
-        Serial.print("Excelent signal");
-      }
-      else if (signalStrength >= -90) {
-        Serial.print("Good signal");
-      }
-      else if (signalStrength >= -115) {
-        Serial.print("Weak signal");
-      }
-      else {
-        Serial.print("Abysmal signal");
-      }
-      Serial.println("\n");
-    }
+  Serial.print("Received packet "); Serial.println(packetNr); // Print the packet number
+  packetNr++; // Increment the packet number
+  
+  while (LoRa.available()) { // Print all the data in the packet
+    String receivedData = LoRa.readString();
+    Serial.print(receivedData);
   }
+  
+  float signalStrength = LoRa.packetRssi(); // Get the RSSI (signal strength) (might need to use RSSM_dBm = Rssi - 157 for dBm conversion)
+  float distance = pow(10, ((ONE_METER_RSSI - (signalStrength)) / (10 * ENVIRONMENTAL_CONSTANT))); // Logarithmic distance calculation using signal strength
+    
+  if (distance > 1000) { // If you're too far away, turn off the buzzer
+    digitalWrite(BUZZER_PIN, LOW);
+  }
+  else {
+    digitalWrite(BUZZER_PIN, HIGH);
+      
+    buzzerDelay = distance * 50; // The closer you are, the faster it beeps
+    delay(buzzerDelay);
+    digitalWrite(BUZZER_PIN, LOW);
+    delay(buzzerDelay);
+  }
+
+  // Signal strength classification:
+  // -30 - -60 -> excelent
+  // -70 - -90 -> good
+  // -100 - -115 -> weak
+  // -120 or worse -> abysmal
+  Serial.print("Signal strength: "); Serial.println(signalStrength); // Print the signal strength
+  Serial.print("Distance: "); Serial.println(distance); // Print the distance
+    
+  // Evaluate how good the signal strength is and print it
+  if (signalStrength >= -60) {
+    Serial.print("Excelent signal");
+  }
+  else if (signalStrength >= -90) {
+    Serial.print("Good signal");
+  }
+  else if (signalStrength >= -115) {
+    Serial.print("Weak signal");
+  }
+  else {
+    Serial.print("Abysmal signal");
+  }
+  Serial.println("\n");
 }
