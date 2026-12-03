@@ -1,0 +1,29 @@
+Copyright (c) 2026 UniLarpers
+All rights reserved.
+
+This repository contains proprietary source code, firmware, design files,
+and documentation (collectively, "the Software") developed for the ESERO CanSat project by UniLarpers
+("the Team").
+
+1. NO PUBLIC LICENSE
+   No permission is granted to any person or entity to use, copy, modify,
+   merge, publish, distribute, sublicense, or sell copies of the Software,
+   except as explicitly stated in Section 2.
+
+2. LIMITED PERMISSION
+   Permission is granted solely to members of the GitHub organization
+   UniLarpers to view, use, modify, and build the Software for the
+   purpose of the Team's CanSat project.
+
+3. PROHIBITED USE
+   Any access, copying, reproduction, or use of the Software by any person
+   or entity outside of UniLarpers—including but not limited to
+   downloading, cloning, forking, or referencing this code for another
+   CanSat or academic project—is strictly prohibited without prior written
+   consent from the Team.
+
+4. NO WARRANTY
+   The Software is provided "as is", without warranty of any kind, express
+   or implied. The Team is not liable for any damages arising from its use.
+
+For permission requests, contact: unilarpers@gmail.com
