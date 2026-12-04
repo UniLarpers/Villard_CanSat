@@ -14,6 +14,8 @@ Repo for our CanSat team. Here you can find all files related to the Villard tea
 * ~~Calculating an approximate distance from the receiver LoRa to the satellite~~
 * ~~Parachute measurement calculation~~
 * Parachute sewing
+* Calculation of max height and fall speed
+* ~~Create a temperature profile~~
 * PCB
 
 ## Secondary objective
