@@ -74,6 +74,10 @@ void loop() {
   float seaAltitude = bme.readAltitude(SEA_LEVEL_PRESSURE);
   float groundAltitude = seaAltitude - takeOffAltitude; // Calculate altitude relative to ground
 
+  if (groundAltitude > hmax) {
+    hmax = groundAltitude;
+  }  
+
   // Print all the values
   Serial.print("Temperature: "); Serial.print(temperature); Serial.println(" C");
   Serial.print("Pressure: "); Serial.print(pressure); Serial.println(" hPa");
