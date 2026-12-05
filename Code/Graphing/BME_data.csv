@@ -1,4 +1,4 @@
-Time_s,Temperature_C,Pressure_hPa,Humidity_percent
+Time(s),Temperature (°C),Pressure (hPa),Humidity (%)
 0.0,20.46,1003.77,36.52
 0.5,20.47,1003.73,36.49
 1.0,20.48,1003.75,36.7
