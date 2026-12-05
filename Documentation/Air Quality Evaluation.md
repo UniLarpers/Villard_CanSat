@@ -12,16 +12,16 @@ For reference, this is the breakdown of good quality air (multiply by 10000 to g
 
 ## What Criteria We Will Measure
 
-- CO₂
+- CO₂ (DONE)
 - CO
-- NOX (N₂)
-- VOC
-- PM2.5 (Small vehicles from exhaust)
-- PM10 (Dust, pollen, debris...)
-- PM1 (Gas particles)
-- O3
+- NOX (N₂) (DONE)
+- VOC (DONE)
+- PM2.5 (Small vehicles from exhaust) (DONE)
+- PM10 (Dust, pollen, debris...) (DONE)
+- PM1 (Gas particles) (DONE)
+- O3  
 - Rn (Radon) (Lung cancerigen)
-- Humidity (40%-55%)
+- Humidity (40%-55%) (DONE)
 
 ## Possible approaches
 
@@ -30,3 +30,4 @@ For reference, this is the breakdown of good quality air (multiply by 10000 to g
   - For VOC and NOx, we can use the SGP41
   - For UV-A and UV-B, we can use the VEML6075
   - For PM1.0, PM2.5, PM4, and PM10, we can use SPS30
+  - Humidity is already measured by the BME280
