@@ -19,7 +19,7 @@ For reference, this is the breakdown of good quality air (multiply by 10000 to g
 - PM2.5 (Small vehicles from exhaust) (DONE)
 - PM10 (Dust, pollen, debris...) (DONE)
 - PM1 (Gas particles) (DONE)
-- O3  (DONE)
+- O3 (DONE)
 - Rn (Radon) (Lung cancerigen)
 - Humidity (40%-55%) (DONE)
 
@@ -32,5 +32,4 @@ For reference, this is the breakdown of good quality air (multiply by 10000 to g
   - For PM1.0, PM2.5, PM4, and PM10, we can use SPS30
   - Humidity is already measured by the BME280
   - For CO , DFRobot SEN0466
-  - For NO₂ Alphasense NO2-B4
-  - For Ground-level O₃, Alphasense O3-B4
+  - For NO₂ and O₃, Alphasense OX-B431
