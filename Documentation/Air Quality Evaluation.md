@@ -29,7 +29,7 @@ For reference, this is the breakdown of good quality air (multiply by 10000 to g
   - For CO₂, we can use the SCD41
   - For VOC and NOx, we can use the SGP41
   - For UV-A and UV-B, we can use the VEML6075
-  - For PM1.0, PM2.5, PM4, and PM10, we can use SPS30
+  - For PM1.0, PM2.5, PM4, and PM10, we can use SPS30 or BMV080
   - Humidity is already measured by the BME280
   - For CO , DFRobot SEN0466
   - For NO₂ and O₃, Alphasense OX-B431
