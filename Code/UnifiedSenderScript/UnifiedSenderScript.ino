@@ -1,19 +1,20 @@
-// Importing the libraries needed for the BME280, including the Wire protocol
+// The I2C protocol and the SPI protocol
 #include <Wire.h>
+#include <SPI.h>
+
+// The libraries needed for the BME280
 #include <Adafruit_BME280.h>
 #include <Adafruit_Sensor.h>
 
-// Importing the libraries needed for the LoRa module, including the SPI protocol
-#include <SPI.h>
-#include <LoRa.h>
+#include <LoRa.h> // LoRa library
 
 Adafruit_BME280 bme; // The BME280 object
 
 // I'm using constexpr instead of #define since it is actually compile time and saves RAM. #define can be finicky and doesn't always work as a copy-and-paste. constexpr is simply more reliable
 
 // The ESP pins needed for the BME280
-constexpr int I2C_SDA = 3;
-constexpr int I2C_SCL = 10;
+constexpr int BME_SDA = 3;
+constexpr int BME_SCL = 10;
 
 // The ESP pins needed for the LoRa module
 constexpr int LORA_DIO0 = 0;
@@ -38,7 +39,7 @@ void setup() {
   delay(500);
   Serial.println("\n\n\nNew session started");
 
-  Wire.begin(I2C_SDA, I2C_SCL); // Setting up the Wire protocol for the BME
+  Wire.begin(BME_SDA, BME_SCL); // Setting up the Wire protocol for the BME
   bmeConnected = bme.begin(0x76); // Initializing the BME
   if (!bmeConnected) { // If the BME isn't conencted, throw an error
     Serial.println("No BME280 sensor over here, pls fix your wiring(");
@@ -84,13 +85,14 @@ void loop() {
   Serial.print("Humidity: "); Serial.print(humidity); Serial.println(" %");
   Serial.print("Altitude (sea): "); Serial.print(seaAltitude); Serial.println(" m");
   Serial.print("Altitude (relative to ground): "); Serial.print(groundAltitude); Serial.println(" m");
+  Serial.print("Max Altitude (relative to ground): "); Serial.print(hmax); Serial.println(" m");
 
   LoRa.beginPacket(); // Start a packet
     // Have the LoRa send the information
-    LoRa.print(temperature); LoRa.print(" "); 
-    LoRa.print(pressure); LoRa.print(" "); 
-    LoRa.print(humidity); LoRa.print(" "); 
-    LoRa.print(seaAltitude); LoRa.print(" "); 
+    LoRa.print(temperature); LoRa.print(","); 
+    LoRa.print(pressure); LoRa.print(","); 
+    LoRa.print(humidity); LoRa.print(","); 
+    LoRa.print(seaAltitude); LoRa.print(","); 
     LoRa.println(groundAltitude);
   LoRa.endPacket(); // End the packet
 
