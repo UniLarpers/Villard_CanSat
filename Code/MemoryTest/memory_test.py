@@ -6,26 +6,31 @@ def generate_data():
         "Temperature (°C)": lambda: random.uniform(-40, 85),
         "Pressure (hPa)": lambda: random.uniform(300, 1100),
         "Humidity (%)": lambda: random.uniform(0, 100),
-        "SeaAltitude (m)": lambda: random.uniform(-500, 9000),
-        "GroundAltitude (m)": lambda: random.uniform(-500, 9000),
-        "Radiation (CPM)": lambda: random.uniform(0, 100),
+        
+        "Ground_Altitude (m)": lambda: random.uniform(-500, 9000),
         "Longitude (°)": lambda: random.uniform(-180, 180),
         "Latitude (°)": lambda: random.uniform(-90, 90),
         "Speed (m/s)": lambda: random.uniform(0, 30),
-        "CO2 (ppm)": lambda: random.uniform(300, 500),
-        "UVa (mW/cm²)": lambda: random.uniform(0, 10),
-        "UVb (mW/cm²)": lambda: random.uniform(0, 10),
-        "NOX (ppm)": lambda: random.uniform(0, 10),
-        "VOC (ppm)": lambda: random.uniform(0, 10),
+        "N_Rotation (°)": lambda: random.uniform(0, 360),
+        
+        "Gamma (CPM)": lambda: random.uniform(0, 100),
+        "CO₂ (ppm)": lambda: random.uniform(300, 500),
+        "CO (ppm)": lambda: random.uniform(300, 500),
+        
+        "UV-A (counts/µW/cm²)": lambda: random.uniform(0, 100),
+        "UV-B (counts/µW/cm²)": lambda: random.uniform(0, 100),
+        "O₃ (nA)": lambda: random.uniform(0, 10),
+        "NO₂ (nA)": lambda: random.uniform(0, 10),
+        
+        "NOX": lambda: random.uniform(0, 500),
+        "VOC": lambda: random.uniform(0, 500),
+        
         "PM10 (µg/m³)": lambda: random.uniform(0, 100),
         "PM 2.5 (µg/m³)": lambda: random.uniform(0, 100),
-        "PM 1 (µg/m³)": lambda: random.uniform(0, 100),
-        "Gamma (µSv/h)": lambda: random.uniform(0, 10),
-        "O3 (ppm)": lambda: random.uniform(0, 10),
-        "N_Rotation (°)": lambda: random.uniform(0, 360),
+        "PM 1 (µg/m³)": lambda: random.uniform(0, 100),        
     }
 
-seconds = 75 # how long is the satellite in the air
+seconds = 75 # for how long is the satellite in the air
 step = 0.5 # how many times per second to send info
 packets = seconds / step + 1 # calculate packet count
 
