@@ -43,8 +43,8 @@ while packets > 0:
     latitude = random.uniform(-90, 90)
     speed = random.uniform(0, 30)
     co2 = random.uniform(300, 500)
-    uvb = random.uniform(0, 10)
-    nox_voc = random.uniform(0, 10)
+    uvb = random.uniform(0, 10)#add UV-A
+    nox_voc = random.uniform(0, 10)# separate them
     pm10 = random.uniform(0, 100)
     pm25 = random.uniform(0, 100)
     pm1 = random.uniform(0, 100)
