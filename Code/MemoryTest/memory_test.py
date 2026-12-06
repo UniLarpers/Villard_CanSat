@@ -1,59 +1,43 @@
 import random
 
-to_test = [
-    "Temperature (°C)",
-    "Pressure (hPa)",
-    "Humidity (%)",
-    "SeaAltitude (m)",
-    "GroundAltitude (m)",
-    "Radiation (CPM)",
-    "Longitude (°)",
-    "Latitude (°)",
-    "Speed (m/s)",
-    "CO2 (ppm)",
-    "UVb (mW/cm²)",
-    "NOX_VOC (ppm)",
-    "PM10 (µg/m³)",
-    "PM 2.5 (µg/m³)",
-    "PM 1 (µg/m³)",
-    "Gamma (µSv/h)",
-    "O3 (ppm)",
-    "N_Rotation (°)",
-]
+# to add new data for the memory test, simply add new entries to the dictionary below
+def generate_data():
+    return {
+        "Temperature (°C)": lambda: random.uniform(-40, 85),
+        "Pressure (hPa)": lambda: random.uniform(300, 1100),
+        "Humidity (%)": lambda: random.uniform(0, 100),
+        "SeaAltitude (m)": lambda: random.uniform(-500, 9000),
+        "GroundAltitude (m)": lambda: random.uniform(-500, 9000),
+        "Radiation (CPM)": lambda: random.uniform(0, 100),
+        "Longitude (°)": lambda: random.uniform(-180, 180),
+        "Latitude (°)": lambda: random.uniform(-90, 90),
+        "Speed (m/s)": lambda: random.uniform(0, 30),
+        "CO2 (ppm)": lambda: random.uniform(300, 500),
+        "UVa (mW/cm²)": lambda: random.uniform(0, 10),
+        "UVb (mW/cm²)": lambda: random.uniform(0, 10),
+        "NOX (ppm)": lambda: random.uniform(0, 10),
+        "VOC (ppm)": lambda: random.uniform(0, 10),
+        "PM10 (µg/m³)": lambda: random.uniform(0, 100),
+        "PM 2.5 (µg/m³)": lambda: random.uniform(0, 100),
+        "PM 1 (µg/m³)": lambda: random.uniform(0, 100),
+        "Gamma (µSv/h)": lambda: random.uniform(0, 10),
+        "O3 (ppm)": lambda: random.uniform(0, 10),
+        "N_Rotation (°)": lambda: random.uniform(0, 360),
+    }
 
 seconds = 75 # how long is the satellite in the air
 step = 0.5 # how many times per second to send info
 packets = seconds / step + 1 # calculate packet count
 
-header = "Time (s)," + ",".join(to_test) + "\n" # generate the header from the to_test list
+header = "Time (s)," + ",".join(generate_data().keys()) + "\n" # generate the header from the to_test list
 data = header
 
 cur_time = -step # we dont start at 0 because else our thing starts at 0.5 cuz of the first increase in the loop
 while packets > 0:
     cur_time += step
-
-    # Generate random values for each thing we are measuring
-    temperature = random.uniform(-40, 85)
-    pressure = random.uniform(300, 1100)
-    humidity = random.uniform(0, 100)
-    seaAltitude = random.uniform(-500, 9000)
-    groundAltitude = random.uniform(-500, 9000)
-    radiation = random.uniform(0, 100)
-    longitude = random.uniform(-180, 180)
-    latitude = random.uniform(-90, 90)
-    speed = random.uniform(0, 30)
-    co2 = random.uniform(300, 500)
-    uvb = random.uniform(0, 10)#add UV-A
-    nox_voc = random.uniform(0, 10)# separate them
-    pm10 = random.uniform(0, 100)
-    pm25 = random.uniform(0, 100)
-    pm1 = random.uniform(0, 100)
-    gamma = random.uniform(0, 10)
-    o3 = random.uniform(0, 10)
-    n_rotation = random.uniform(0, 360)
-
-    # append to the data string
-    data += f"{cur_time},{temperature:.2f},{pressure:.2f},{humidity:.2f},{seaAltitude:.2f},{groundAltitude:.2f},{radiation:.2f},{longitude:.2f},{latitude:.2f},{speed:.2f},{co2:.2f},{uvb:.2f},{nox_voc:.2f},{pm10:.2f},{pm25:.2f},{pm1:.2f},{gamma:.2f},{o3:.2f},{n_rotation:.2f}\n"
+    
+    to_test = generate_data() # Generate random values for each thing we are measuring
+    data += f"{cur_time}," + ",".join(f"{value():.2f}" for value in to_test.values()) + "\n" # append to the data string
 
     packets -= 1
 
