@@ -60,5 +60,5 @@ while packets > 0:
 data = data.rstrip("\n") # remove the last \n
 
 # dump it all into a file
-with open("./Code/MemoryTest/data_v1.csv", "w") as f:
+with open("./Code/MemoryTest/data.csv", "w") as f:
     f.write(data)
