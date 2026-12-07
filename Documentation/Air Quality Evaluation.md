@@ -12,24 +12,23 @@ For reference, this is the breakdown of good quality air (multiply by 10000 to g
 
 ## What Criteria We Will Measure
 
-- CO₂ (DONE)
-- CO (DONE)
-- NOX (N₂) (DONE)
-- VOC (DONE)
-- PM2.5 (Small vehicles from exhaust) (DONE)
-- PM10 (Dust, pollen, debris...) (DONE)
-- PM1 (Gas particles) (DONE)
-- O₃ (DONE)
-- Rn (Radon) (Lung cancerigen)
-- Humidity (40%-55%) (DONE)
+- CO₂
+- CO
+- NO₂
+- VOC
+- PM2.5
+- PM10
+- PM1
+- O₃
+- Humidity
 
 ## Possible approaches
 
-- We can use multiple sensors to sense things like CO₂ or N₂
-  - For CO₂, we can use the SCD41
-  - For VOC and NOx, we can use the SGP41
-  - For UV-A and UV-B, we can use the VEML6075
-  - For PM1.0, PM2.5, PM4, and PM10, we can use BMV080 (SPS30 is too big)
+- We can use multiple sensors to sense things:
+  - For CO₂ - SCD41
+  - For VOC - BME688
+  - For UV-A and UV-B, VEML6075
+  - For PM1.0, PM2.5, PM4, and PM10 - BMV080
   - Humidity is already measured by the BME280
-  - For CO , DFRobot SEN0466
-  - For NO₂ and O₃, Alphasense OX-B431
+  - For CO - DFRobot SEN0466
+  - For NO₂ and O₃ - Alphasense OX-B431
