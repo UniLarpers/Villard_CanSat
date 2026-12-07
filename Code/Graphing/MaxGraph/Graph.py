@@ -5,7 +5,7 @@ import os
 import re
 
 
-df = pd.read_csv("Code/MemoryTest/data.csv")
+df = pd.read_csv("Code/Graphing/MaxGraph/sample_data.csv")
 
 # Remove completely empty rows
 df = df.dropna(how="all")
