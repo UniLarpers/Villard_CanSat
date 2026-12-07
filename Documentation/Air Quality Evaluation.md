@@ -25,7 +25,7 @@ For reference, this is the breakdown of good quality air (multiply by 10000 to g
 - We can use multiple sensors to sense things:
   - For CO₂ - 030-8-0010 K30 FR Fast Response 10,000 ppm CO2 Sensor
   - For VOC - BME688
-  - For UV-A and UV-B, VEML6075
+  - For UV-A and UV-B - VEML6075
   - For PM1.0, PM2.5, PM4, and PM10 - BMV080
   - Humidity is already measured by the BME280
   - For CO - DFRobot SEN0466
