@@ -3,30 +3,30 @@ import random
 # to add new data for the memory test, simply add new entries to the dictionary below
 def generate_data():
     return {
-        "Temperature (°C)": lambda: random.uniform(-40, 85),
-        "Pressure (hPa)": lambda: random.uniform(300, 1100),
-        "Humidity (%)": lambda: random.uniform(0, 100),
+        "Temperature": lambda: random.uniform(-40, 85),# (°C)
+        "Pressure": lambda: random.uniform(300, 1100),# (hPa)
+        "Humidity": lambda: random.uniform(0, 100),# (%)
         
-        "Ground_Altitude (m)": lambda: random.uniform(0, 800),
-        "Longitude (°)": lambda: random.uniform(-180, 180),
-        "Latitude (°)": lambda: random.uniform(-90, 90),
-        "Speed (m/s)": lambda: random.uniform(0, 30),
-        "N_Rotation (°)": lambda: random.uniform(0, 360),
+        "Ground_Altitude": lambda: random.uniform(0, 800),# (m)
+        "Longitude": lambda: random.uniform(-180, 180),# (°)
+        "Latitude": lambda: random.uniform(-90, 90),# (°)
+        "Speed": lambda: random.uniform(0, 30),# (m/s)
+        "N_Rotation": lambda: random.uniform(0, 360),# (°)
         
-        "Gamma (CPM)": lambda: random.uniform(0, 100),
-        "CO₂ (ppm)": lambda: random.uniform(300, 500),
-        "CO (ppm)": lambda: random.uniform(300, 500),
+        "Gamma": lambda: random.uniform(0, 100),# (CPM)
+        "CO₂": lambda: random.uniform(300, 500),# (ppm)
+        "CO": lambda: random.uniform(300, 500),# (ppm)
         
-        "UV-A (counts/µW/cm²)": lambda: random.uniform(0, 100),
-        "UV-B (counts/µW/cm²)": lambda: random.uniform(0, 100),
+        "UV-A": lambda: random.uniform(0, 100),# (counts/µW/cm²)
+        "UV-B": lambda: random.uniform(0, 100),#  (counts/µW/cm²)
         
-        "O₃ (nA)": lambda: random.uniform(0, 10),
-        "NO₂ (nA)": lambda: random.uniform(0, 10),
+        "O₃": lambda: random.uniform(0, 10),#  (nA)
+        "NO₂": lambda: random.uniform(0, 10),#  (nA)
         "VOC": lambda: random.uniform(0, 500),
         
-        "PM10 (µg/m³)": lambda: random.uniform(0, 100),
-        "PM 2.5 (µg/m³)": lambda: random.uniform(0, 100),
-        "PM 1 (µg/m³)": lambda: random.uniform(0, 100),        
+        "PM10": lambda: random.uniform(0, 100),# (µg/m³)
+        "PM 2.5": lambda: random.uniform(0, 100),# (µg/m³)
+        "PM 1": lambda: random.uniform(0, 100),# (µg/m³)        
     }
 
 seconds = 75 # for how long is the satellite in the air
