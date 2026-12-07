@@ -25,8 +25,8 @@ def generate_data():
         "VOC": lambda: random.uniform(0, 500),
         
         "PM10 (µg/m³)": lambda: random.uniform(0, 100),
-        "PM 2.5 (µg/m³)": lambda: random.uniform(0, 100),
-        "PM 1 (µg/m³)": lambda: random.uniform(0, 100),        
+        "PM2.5 (µg/m³)": lambda: random.uniform(0, 100),
+        "PM1 (µg/m³)": lambda: random.uniform(0, 100),        
     }
 
 seconds = 75 # for how long is the satellite in the air
