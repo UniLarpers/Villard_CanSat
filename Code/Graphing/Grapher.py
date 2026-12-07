@@ -2,7 +2,7 @@ import csv
 import matplotlib.pyplot as plt
 from matplotlib import ticker
 
-raw_data = open("Code/Graphing/BME_data.csv", "r", newline="")
+raw_data = open("Code/Graphing/MaxGraph/sample_data.csv", "r", newline="")
 reader = csv.reader(raw_data)
 header = next(reader) # skip first line
 data_rows = [row for row in reader if row] # delete blank rows
@@ -24,5 +24,5 @@ for i in range(len(things_to_graph)):
     chart.xaxis.set_major_locator(ticker.MaxNLocator(10)) # create intervals on the x axis, since else there will be extreme cluttering
     plt.setp(chart.get_xticklabels(), rotation=45, ha="right") # rotate the x axis labels
 
-    figure.savefig(f"Code/Graphing/{thing.replace(' ', '')}_graph.png", dpi=300, bbox_inches="tight")
+    figure.savefig(f"Code/Graphing/CristiGraph/{thing.replace(' ', '')}_graph.png", dpi=300, bbox_inches="tight")
     plt.close(figure) # if you forget this, you'll just stack all graphs on top of each other
