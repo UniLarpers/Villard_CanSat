@@ -33,7 +33,7 @@ seconds = 75 # for how long is the satellite in the air
 step = 0.5 # how many times per second to send info
 packets = seconds / step + 1 # calculate packet count
 
-header = "Time (s)," + ",".join(generate_data().keys()) + "\n" # generate the header from the to_test list
+header = "Time," + ",".join(generate_data().keys()) + "\n" # generate the header from the to_test list
 data = header
 
 cur_time = -step # we dont start at 0 because else our thing starts at 0.5 cuz of the first increase in the loop
@@ -48,5 +48,5 @@ while packets > 0:
 data = data.rstrip("\n") # remove the last \n
 
 # dump it all into a file
-with open("./Code/MemoryTest/data.csv", "w") as f:
+with open("./Code/MemoryTest/data.csv", "w", encoding="utf-8") as f:
     f.write(data)
