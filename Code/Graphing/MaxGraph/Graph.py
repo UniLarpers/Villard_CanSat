@@ -4,8 +4,8 @@ import matplotlib.pyplot as plt
 import os
 import re
 
-# Read the CSV file
-df = pd.read_csv("Code/Graphing/MaxGraph/sample_data.csv")
+
+df = pd.read_csv("Code/MemoryTest/data.csv")
 
 # Remove completely empty rows
 df = df.dropna(how="all")
@@ -18,7 +18,7 @@ for column in df.columns:
 time = df["Time"]
 
 # Create folder for graphs
-output_folder = "Code/Graphing/MaxGraph"
+output_folder = "Code/Graphing/MaxGraph/Graphs"
 os.makedirs(output_folder, exist_ok=True)
 
 # Keep track of generated graphs
