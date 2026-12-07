@@ -11,7 +11,6 @@ For reference, this is the breakdown of good quality air (multiply by 10000 to g
 - Trace gases (Ne, He, CH₄, Kr, H, O₃...): <0.01%
 
 ## What Criteria We Will Measure
-
 - CO₂
 - CO
 - NO₂
@@ -23,7 +22,6 @@ For reference, this is the breakdown of good quality air (multiply by 10000 to g
 - Humidity
 
 ## Possible approaches
-
 - We can use multiple sensors to sense things:
   - For CO₂ - SCD41
   - For VOC - BME688

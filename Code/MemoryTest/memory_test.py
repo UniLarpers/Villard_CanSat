@@ -7,7 +7,7 @@ def generate_data():
         "Pressure (hPa)": lambda: random.uniform(300, 1100),
         "Humidity (%)": lambda: random.uniform(0, 100),
         
-        "Ground_Altitude (m)": lambda: random.uniform(-500, 9000),
+        "Ground_Altitude (m)": lambda: random.uniform(0, 800),
         "Longitude (°)": lambda: random.uniform(-180, 180),
         "Latitude (°)": lambda: random.uniform(-90, 90),
         "Speed (m/s)": lambda: random.uniform(0, 30),
@@ -19,10 +19,9 @@ def generate_data():
         
         "UV-A (counts/µW/cm²)": lambda: random.uniform(0, 100),
         "UV-B (counts/µW/cm²)": lambda: random.uniform(0, 100),
+        
         "O₃ (nA)": lambda: random.uniform(0, 10),
         "NO₂ (nA)": lambda: random.uniform(0, 10),
-        
-        "NOX": lambda: random.uniform(0, 500),
         "VOC": lambda: random.uniform(0, 500),
         
         "PM10 (µg/m³)": lambda: random.uniform(0, 100),
