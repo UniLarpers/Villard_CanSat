@@ -1,29 +1,81 @@
+UniLarpers Source-Available License 1.0
 Copyright (c) 2026 UniLarpers
-All rights reserved.
+All rights reserved except as expressly granted below.
 
-This repository contains proprietary source code, firmware, design files,
-and documentation (collectively, "the Software") developed for the ESERO CanSat project by UniLarpers
-("the Team").
+"Villard" refers to the team name of associated with this repository.
 
-1. NO PUBLIC LICENSE
-   No permission is granted to any person or entity to use, copy, modify,
-   merge, publish, distribute, sublicense, or sell copies of the Software,
-   except as explicitly stated in Section 2.
+This license applies to all source code, object code, documentation,
+design files, and other materials in this repository (the "Software").
 
-2. LIMITED PERMISSION
-   Permission is granted solely to members of the GitHub organization
-   UniLarpers to view, use, modify, and build the Software for the
-   purpose of the Team's CanSat project.
+This is NOT an open-source license. The Software is made available for
+viewing and for the limited intended use described below. No other rights
+are granted.
 
-3. PROHIBITED USE
-   Any access, copying, reproduction, or use of the Software by any person
-   or entity outside of UniLarpers—including but not limited to
-   downloading, cloning, forking, or referencing this code for another
-   CanSat or academic project—is strictly prohibited without prior written
-   consent from the Team.
+1. LIMITED PERMISSION
+Subject to the terms of this license, UniLarpers grants you a limited,
+non-exclusive, non-transferable, revocable, royalty-free permission to:
+   * View and read the Software on GitHub or in a local copy;
+   * Download or clone a copy of the Software solely to inspect it and to
+   build and run the Software unmodified for the Villard ESERO CanSat project;
+   * Run the Software unmodified for official project testing, mission
+   operations, demonstrations, review, or evaluation related to the
+   Villard ESERO CanSat project.
 
-4. NO WARRANTY
-   The Software is provided "as is", without warranty of any kind, express
-   or implied. The Team is not liable for any damages arising from its use.
+This permission is only for the intended project use described above.
+It does not transfer ownership of the Software.
 
-For permission requests, contact: unilarpers@gmail.com
+2. PROHIBITED USES
+Unless you have prior written permission from UniLarpers, you may NOT:
+   * Fork, mirror, re-upload, publish, distribute, sublicense, sell, rent,
+   lend, or otherwise make the Software or any copy available to any
+   third party;
+   * Modify, adapt, translate, reverse-engineer for the purpose of creating
+   a derivative, or create any derivative work based on the Software;
+   * Use the Software, in whole or in part, in another project, product,
+   competition entry, repository, service, or commercial activity;
+   * Remove, obscure, or alter any copyright, license, attribution, or
+   proprietary notice;
+   * Use the names "UniLarpers", "Villard", or any associated logos
+   or trademarks except to accurately refer to this project, and never in
+   a way that suggests endorsement or affiliation;
+   * Claim authorship of the Software or represent modified versions as
+   official UniLarpers or Villard material.
+
+For the avoidance of doubt: public forking of this repository is not
+permitted. Cloning or downloading solely for the limited inspection and
+intended-use purposes above is permitted, but any copy you make remains
+subject to this license and may not be published or redistributed.
+
+3. TEAM MEMBERS AND CONTRIBUTORS
+Members of UniLarpers and authorized contributors may have separate written
+permission or internal agreements allowing modification and collaboration.
+This public license does not grant those additional rights to anyone else.
+
+4. NO TRADEMARK OR PATENT LICENSE
+No trademark, service mark, trade name, or patent rights are granted under
+this license.
+
+5. TERMINATION
+This permission terminates automatically if you breach any term of this
+license. On termination, you must stop using the Software and delete any
+copies you made, except where applicable law requires otherwise.
+
+6. NO WARRANTY
+The Software is provided "as is", without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability,
+fitness for a particular purpose, and non-infringement. You use the
+Software at your own risk.
+
+7. LIMITATION OF LIABILITY
+To the maximum extent permitted by applicable law, UniLarpers shall not be
+liable for any claim, damages, or other liability, whether in an action of
+contract, tort, or otherwise, arising from, out of, or in connection with
+the Software or the use or other dealings in the Software.
+
+8. PERMISSIONS AND QUESTIONS
+If you want to fork, modify, redistribute, reuse, or do anything not
+expressly permitted here, contact UniLarpers first at:
+unilarpers@gmail.com
+
+By viewing, downloading, cloning, or using the Software, you accept the
+terms of this license.
