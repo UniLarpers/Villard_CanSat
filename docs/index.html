@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CANSAT TEAM</title>
     <link rel="stylesheet" href="style.css">
+    
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@babylonjs/viewer/dist/babylon-viewer.esm.min.js"></script>
 </head>
 
 <body>
@@ -29,7 +31,16 @@
             <img src="Images/GroupImageCropped.jpg" alt="Group image" style="width: 100%; height: auto; border-radius: 20px;">
         </section>
 
+        <hr><br><br><br><br><br><br>
+        
+        <section class="ModelsPage">
+            <h2 class="centerMePls">UNSER 3D-MODELLE (KOMMT BALD)</h2>
+            <h3 class="ModelTitles">V1-Kernmodell</h3>
+            <babylon-viewer source="Models/SatelliteCore.glb"></babylon-viewer>
+        </section>
+
     </main>
 
+    <script type="module" src="./script.js"></script>
 </body>
 </html>

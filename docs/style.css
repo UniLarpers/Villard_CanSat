@@ -70,6 +70,33 @@ body {
     padding: 0 30px 100px;
 }
 
+.centerMePls {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+}
+
+.ModelTitles {
+    font-size: 2.5rem;
+    margin-left: 50px;
+    margin-bottom: 30px;
+}
+
+
+#Models {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+babylon-viewer {
+    width: 400px;
+    height: 500px;
+    border-radius: 20px;
+    border: 1px solid black;
+}
+
 .team h2 {
     text-align: center;
     font-size: 2.5rem;
