@@ -27,3 +27,9 @@ This is a repository for our CanSat team, named Villard. Here you can find all t
 ## Secondary objective
 * Gamma radiation measurement
 * Air quality measurement
+
+
+# DOC TO DO:
+include meeting
+include screen (GME12864-12)
+body

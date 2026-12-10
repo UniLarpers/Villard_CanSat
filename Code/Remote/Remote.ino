@@ -1,6 +1,13 @@
-// Import the libraries needed for the LoRa module, including the SPI protocol
+// The SPI and I2C protocol
 #include <SPI.h>
-#include <LoRa.h>
+#include <Wire.h>
+
+#include <LoRa.h> // LoRa library
+
+// The LCD libraries
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
 #include <math.h> // Include the math library
 
 // I'm using constexpr instead of #define since it is actually compile time and saves RAM
@@ -13,6 +20,12 @@ constexpr int LORA_MISO = 5;
 constexpr int LORA_MOSI = 6;
 constexpr int LORA_NSS = 7;
 
+constexpr int LCD_SDA = 8;
+constexpr int LCD_SCL = 9;
+
+constexpr int LCD_WIDTH = 128;
+constexpr int LCD_HEIGHT = 64;
+
 constexpr int BUZZER_PIN = 3; // The pin that the buzzer is connected to
 float buzzerDelay = 1000; // Initial delay in ms
 
@@ -21,7 +34,11 @@ constexpr int LORA_BAND = 868E6; // The radio band that our module will use; Cha
 constexpr float ONE_METER_RSSI = -44.0f; // A constant that we measured. It is the RSSI in dBm
 constexpr float ENVIRONMENTAL_CONSTANT = 1.84f;
 
-bool loraConnected = true; // State variable, in case the LoRa isnt't connected properly
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT);
+
+// State variable, in case something isnt't connected properly
+bool loraConnected = true;
+bool lcdConntected = true;
 
 void setup() {
   // Initialize the ESP at Serial por 115200, and printing that a new session started
@@ -31,6 +48,20 @@ void setup() {
 
   SPI.begin(LORA_SCK, LORA_MISO, LORA_MOSI, LORA_NSS); // Setting up the SPI protocol for the LoRa module
   LoRa.setPins(LORA_NSS, LORA_RESET, LORA_DIO0); // Setting the LoRa's pins
+
+  Wire.begin(LCD_SDA, LCD_SCL); // Set up the I2C protocol for the LCD
+  if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.println("LCD's wiring isn't working: SSD1306 allocation failed");
+    lcdConnected = false;
+  }
+
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0, 0);
+  display.println("Villard");
+  display.println("CanSat");
+  display.display(); // Boraste pe ecran
 
   // Buzzer setup
   pinMode(BUZZER_PIN, OUTPUT);
@@ -48,7 +79,7 @@ void setup() {
 
 int packetNr = 1; // Start counting packets
 void loop() {
-  if (!loraConnected)
+  if (!loraConnected || !lcdConnected)
     return;
 
   int packetSize = LoRa.parsePacket(); // Parse the packet and get its size
