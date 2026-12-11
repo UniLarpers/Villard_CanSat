@@ -20,8 +20,8 @@ constexpr int LORA_MISO = 5;
 constexpr int LORA_MOSI = 6;
 constexpr int LORA_NSS = 7;
 
-constexpr int LCD_SDA = 8;
-constexpr int LCD_SCL = 9;
+constexpr int LCD_SCL = 8;
+constexpr int LCD_SDA = 9;
 
 constexpr int LCD_WIDTH = 128;
 constexpr int LCD_HEIGHT = 64;
@@ -34,11 +34,11 @@ constexpr int LORA_BAND = 868E6; // The radio band that our module will use; Cha
 constexpr float ONE_METER_RSSI = -44.0f; // A constant that we measured. It is the RSSI in dBm
 constexpr float ENVIRONMENTAL_CONSTANT = 1.84f;
 
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT);
+Adafruit_SSD1306 display(LCD_WIDTH, LCD_HEIGHT);
 
 // State variable, in case something isnt't connected properly
 bool loraConnected = true;
-bool lcdConntected = true;
+bool lcdConnected = true;
 
 void setup() {
   // Initialize the ESP at Serial por 115200, and printing that a new session started
@@ -89,8 +89,9 @@ void loop() {
   Serial.print("Received packet "); Serial.println(packetNr); // Print the packet number
   packetNr++; // Increment the packet number
   
+  String receivedData;
   while (LoRa.available()) { // Print all the data in the packet
-    String receivedData = LoRa.readString();
+    receivedData = LoRa.readString();
     Serial.print(receivedData);
   }
   
@@ -108,6 +109,45 @@ void loop() {
     digitalWrite(BUZZER_PIN, LOW);
     delay(buzzerDelay);
   }
+
+  const char* labels[5] = {
+    "Temperature: ", 
+    "Pressure: ", 
+    "Humidity: ", 
+    "S-altitude: ", 
+    "G-altitude: "
+  };
+
+  const char* units[5] = {
+    "C", 
+    "hPa", 
+    "%", 
+    "m", 
+    "m"
+  };
+
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0, 0);
+
+  
+  // Copy the String into a fixed char buffer
+  char buffer[64];
+  receivedData.toCharArray(buffer, sizeof(buffer));
+
+  // Split by comma and print each label + value
+  char* ptr = strtok(buffer, ",\r\n");
+  int index = 0;
+  while (ptr != NULL && index < 5) {
+    display.print(labels[index]);
+    display.print(ptr);
+    display.println(units[index]);
+    ptr = strtok(NULL, ",\r\n");
+    index++;
+  }
+
+  display.display(); // Boraste pe ecran
 
   // Signal strength classification:
   // -30 - -60 -> excelent
