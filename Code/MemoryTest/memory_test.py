@@ -19,9 +19,6 @@ def generate_data():
         
         "UV-A": lambda: random.uniform(0, 100),# (counts/µW/cm²)
         "UV-B": lambda: random.uniform(0, 100),#  (counts/µW/cm²)
-        
-        "O₃": lambda: random.uniform(0, 10),#  (nA)
-        "NO₂": lambda: random.uniform(0, 10),#  (nA)
         "VOC": lambda: random.uniform(0, 500),
         
         "PM10": lambda: random.uniform(0, 100),# (µg/m³)
